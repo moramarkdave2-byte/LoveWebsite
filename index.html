@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 💌</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffe4ec, #ffc2d1, #e8c6ff);
+            font-family: Georgia, serif;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            color: #ad2451;
+            font-size: 35px;
+            margin: 20px 0;
+        }
+
+        .envelope {
+            position: relative;
+            width: 280px;
+            height: 180px;
+            margin: 30px auto;
+            perspective: 800px;
+        }
+
+        .envelope-body {
+            position: absolute;
+            inset: 0;
+            background: #f48fb1;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 12px 25px #ad245144;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 100px;
+            background: #e85d8a;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top;
+            transition: transform 0.8s;
+            z-index: 3;
+        }
+
+        .front {
+            position: absolute;
+            inset: 0;
+            background: #ffb6ce;
+            clip-path: polygon(
+                0 0, 50% 55%, 100% 0,
+                100% 100%, 0 100%
+            );
+            z-index: 2;
+            border-radius: 0 0 12px 12px;
+        }
+
+        .seal {
+            position: absolute;
+            top: 65px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 38px;
+            z-index: 4;
+            transition: opacity 0.4s;
+        }
+
+        .paper {
+            position: absolute;
+            width: 85%;
+            height: 90%;
+            background: #fffaf7;
+            top: 5%;
+            left: 7.5%;
+            border-radius: 8px;
+            z-index: 1;
+            transition: transform 1s;
+        }
+
+        .envelope.open .flap {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope.open .seal {
+            opacity: 0;
+        }
+
+        .envelope.open .paper {
+            transform: translateY(-65px);
+        }
+
+        .question {
+            font-size: 26px;
+            color: #8d2345;
+            margin: 25px 0;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 17px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.06);
+        }
+
+        #yesBtn {
+            background: #d6336c;
+            color: white;
+        }
+
+        #noBtn {
+            background: white;
+            color: #ad2451;
+        }
+
+        #message {
+            display: none;
+            background: #fffaf7;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px #ad245133;
+            color: #65394a;
+            line-height: 1.8;
+            animation: reveal 1s ease;
+        }
+
+        #message h2 {
+            color: #ad2451;
+            margin-bottom: 15px;
+        }
+
+        #message p {
+            margin: 15px 0;
+        }
+
+        .signature {
+            font-style: italic;
+            color: #ad2451;
+        }
+
+        #reply {
+            display: none;
+            color: #ad2451;
+            margin-top: 20px;
+        }
+
+        .floating-heart {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            animation: float 6s linear forwards;
+        }
+
+        @keyframes reveal {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            to {
+                transform: translateY(-120vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div id="intro">
+
+            <h1>For You</h1>
+
+            <div class="envelope" id="envelope">
+                <div class="envelope-body"></div>
+                <div class="paper"></div>
+                <div class="flap"></div>
+                <div class="front"></div>
+                <div class="seal">❤️</div>
+            </div>
+
+            <p class="question" id="question">
+                Want to read this?
+            </p>
+
+            <div class="buttons" id="buttons">
+                <button id="yesBtn">Yes 💌</button>
+                <button id="noBtn">No</button>
+            </div>
+
+            <p id="reply">
+                That's okay. Maybe another time. 🌸
+            </p>
+
+        </div>
+
+        <div id="message">
+
+            <h2>Dear You,</h2>
+
+            <p>
+                I don't know what the future holds,
+                but I want you to know how much
+                you mean to me.
+            </p>
+
+            <p>
+                I'm willing to wait, not because
+                I expect anything in return, but
+                because I respect your time,
+                your feelings, and your choices.
+            </p>
+
+            <p>
+                I don't want to rush you.
+                I just want you to be happy,
+                even while we take things
+                one day at a time.
+            </p>
+
+            <p>
+                And if the right time ever comes,
+                I hope we can create beautiful
+                memories together.
+            </p>
+
+            <h2>You're worth the wait. ❤️</h2>
+
+            <p class="signature">
+                — Someone who cares about you
+            </p>
+
+        </div>
+
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById("yesBtn");
+        const noBtn = document.getElementById("noBtn");
+        const envelope = document.getElementById("envelope");
+        const intro = document.getElementById("intro");
+        const message = document.getElementById("message");
+        const buttons = document.getElementById("buttons");
+        const question = document.getElementById("question");
+        const reply = document.getElementById("reply");
+
+        yesBtn.addEventListener("click", () => {
+
+            buttons.style.display = "none";
+            question.style.display = "none";
+
+            envelope.classList.add("open");
+
+            setTimeout(() => {
+                intro.style.display = "none";
+                message.style.display = "block";
+
+                for (let i = 0; i < 30; i++) {
+                    createHeart();
+                }
+            }, 1500);
+        });
+
+        noBtn.addEventListener("click", () => {
+            buttons.style.display = "none";
+            question.style.display = "none";
+            reply.style.display = "block";
+        });
+
+        function createHeart() {
+            const heart = document.createElement("div");
+
+            const symbols = ["❤️", "💕", "🌸", "💗", "✨"];
+
+            heart.classList.add("floating-heart");
+
+            heart.textContent =
+                symbols[Math.floor(Math.random() * symbols.length)];
+
+            heart.style.left = Math.random() * 100 + "vw";
+
+            heart.style.fontSize =
+                (15 + Math.random() * 20) + "px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(createHeart, 900);
+    </script>
+
+</body>
+</html>
