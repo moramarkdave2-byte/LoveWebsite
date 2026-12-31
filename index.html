@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -70,6 +69,8 @@ button {
     cursor: pointer;
 }
 
+/* BOUQUET */
+
 .bouquet {
     position: relative;
     width: 100%;
@@ -101,6 +102,8 @@ button {
 .lily:hover {
     filter: drop-shadow(0 0 9px #b376ed);
 }
+
+/* ENVELOPE */
 
 .envelope {
     position: relative;
@@ -170,6 +173,8 @@ button {
     opacity: 0;
 }
 
+/* BUTTONS */
+
 .btn {
     background: #9466c3;
     color: white;
@@ -185,24 +190,69 @@ button {
     background: #7546a4;
 }
 
+#question {
+    font-size: 20px;
+}
+
+/* LETTER */
+
 .letter {
-    width: min(100%, 470px);
-    padding: 35px 25px;
+    width: min(100%, 650px);
+    padding: 35px 35px;
     background: #fffaff;
     border: 1px solid #d6bbed;
     border-radius: 24px;
     box-shadow: 0 12px 35px #7951a326;
     animation: reveal 0.7s ease;
+    text-align: left;
+    margin: 20px auto;
+}
+
+.letter-heart {
+    font-size: 45px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.letter h2 {
+    text-align: center;
+    margin: 10px 0 20px;
 }
 
 .letter p {
     font-size: 18px;
-    line-height: 1.8;
+    line-height: 1.9;
+    margin: 0 0 20px;
+    color: #69468c;
+    overflow-wrap: break-word;
 }
 
-#question {
-    font-size: 20px;
+.letter .greeting {
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 25px;
 }
+
+.letter .signature {
+    text-align: right;
+    font-size: 21px;
+    font-weight: bold;
+    color: #7950a5;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+#messageText {
+    white-space: pre-line;
+    text-align: left;
+}
+
+#backBtn {
+    display: block;
+    margin: 25px auto 0;
+}
+
+/* SPARKLES */
 
 .sparkle {
     position: fixed;
@@ -212,17 +262,60 @@ button {
 }
 
 @keyframes float {
-    50% { transform: translateY(-8px); }
+    50% {
+        transform: translateY(-8px);
+    }
 }
 
 @keyframes reveal {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes sparkle {
-    from { opacity: 1; transform: translateY(0); }
-    to { opacity: 0; transform: translateY(-120px); }
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-120px);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+    .letter {
+        padding: 25px 20px;
+        border-radius: 18px;
+    }
+
+    .letter p {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .letter .greeting,
+    .letter .signature {
+        font-size: 18px;
+    }
+
+    .choices {
+        gap: 20px;
+    }
+
+    .envelope {
+        max-width: 100%;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -237,6 +330,7 @@ button {
 <body>
 
 <!-- MAIN PAGE -->
+
 <section class="page" id="mainPage">
 
     <h1>For You 💜</h1>
@@ -248,6 +342,7 @@ button {
     <div class="choices">
 
         <!-- VIOLET LILY BOUQUET -->
+
         <div class="choice">
 
             <div class="bouquet" id="bouquet">
@@ -256,12 +351,14 @@ button {
                      aria-hidden="true">
 
                     <!-- Back wrapping -->
+
                     <path d="M10 130 L160 105
                              L310 130 L185 325
                              L135 325Z"
                           fill="#c6a4e8"/>
 
                     <!-- Stems -->
+
                     <g stroke="#71966e"
                        stroke-width="6"
                        fill="none"
@@ -273,17 +370,23 @@ button {
                         <path d="M55 145 Q110 220 160 320"/>
                         <path d="M265 145 Q210 220 160 320"/>
                         <path d="M160 150 L160 320"/>
+
                     </g>
 
                     <!-- Leaves -->
+
                     <g fill="#86ad83">
+
                         <path d="M125 225 Q60 215 65 170
                                  Q120 185 125 225Z"/>
+
                         <path d="M195 225 Q260 215 255 170
                                  Q200 185 195 225Z"/>
+
                     </g>
 
                     <!-- Wrapping paper -->
+
                     <path d="M15 185 L160 245 L305 185
                              L185 325 L135 325Z"
                           fill="#d6baf1"/>
@@ -293,6 +396,7 @@ button {
                           fill="#ead8fa"/>
 
                     <!-- Ribbon -->
+
                     <path d="M130 295 Q160 305 190 295
                              L185 315 Q160 325 135 315Z"
                           fill="#9364c0"/>
@@ -309,20 +413,25 @@ button {
                              L180 345 L195 340
                              L170 310Z"
                           fill="#ac80d5"/>
+
                 </svg>
 
             </div>
 
             <h2>A Bouquet For You</h2>
+
             <p>Click each lily for a little message.</p>
 
         </div>
 
         <!-- ENVELOPE -->
+
         <div class="choice">
 
-            <div class="envelope" id="envelope"
-                 role="button" tabindex="0"
+            <div class="envelope"
+                 id="envelope"
+                 role="button"
+                 tabindex="0"
                  aria-label="Open letter">
 
                 <div class="envelope-back"></div>
@@ -338,8 +447,15 @@ button {
             <p id="question">Want to read this?</p>
 
             <div id="buttons">
-                <button class="btn" id="yesBtn">Yes 💌</button>
-                <button class="btn" id="noBtn">No</button>
+
+                <button class="btn" id="yesBtn">
+                    Yes 💌
+                </button>
+
+                <button class="btn" id="noBtn">
+                    No
+                </button>
+
             </div>
 
             <p id="reply" hidden>
@@ -353,18 +469,69 @@ button {
 </section>
 
 <!-- MESSAGE PAGE -->
+
 <section class="page" id="messagePage" hidden>
 
     <div class="letter">
 
-        <div style="font-size:45px">💜</div>
+        <div class="letter-heart">💜</div>
 
         <h2 id="messageTitle"></h2>
 
+        <!-- SHORT LILY MESSAGE -->
+
         <p id="messageText"></p>
 
+        <!-- FULL LETTER -->
+
+        <div id="fullLetterContent" hidden>
+
+            <p class="greeting">Dear Jasmine,</p>
+
+            <p>
+                I wanna say thank you for coming into my life.
+                Even though we have only known each other for
+                just a few months, I can already feel how real
+                your love and care for me.
+            </p>
+
+            <p>
+                As this year is slowly coming to an end,
+                I just wanted to tell you how thankful I am
+                that whenever I have problems, you are always
+                willing to listen to me, no matter how big
+                or small those troubles may be.
+            </p>
+
+            <p>
+                Even on our busiest days, when both of us
+                have so many things to do, you still find
+                a little time just to talk to me, and I
+                treasure that moment more than you will
+                ever know.
+                I know we argue a lot sometimes, and I also
+                know that there were times when I hurt you
+                with my careless words. But what touches my
+                heart the most is that even after all of that,
+                you still chose to stay beside me. Not everyone
+                would be patient enough to do that, and that
+                is why you are so special to me.
+                As we are about to close this year, my only
+                wish is for you to be happy, safe, and loved
+                always. I will never forget every single kind
+                thing you have done for me, and I really hope
+                I can learn to be better for you in the
+                coming year.
+            </p>
+
+            <p class="signature">
+                I LOVE YOU 🤍
+            </p>
+
+        </div>
+
         <button class="btn" id="backBtn">
-            ← Back
+            Back
         </button>
 
     </div>
@@ -383,6 +550,11 @@ const noBtn = document.getElementById("noBtn");
 const buttons = document.getElementById("buttons");
 const question = document.getElementById("question");
 const reply = document.getElementById("reply");
+
+const messageTitle = document.getElementById("messageTitle");
+const messageText = document.getElementById("messageText");
+const fullLetterContent =
+    document.getElementById("fullLetterContent");
 
 let lastSelected = null;
 let opening = false;
@@ -416,15 +588,214 @@ const messages = [
     }
 ];
 
-// FULL LETTER INSIDE THE ENVELOPE
+// LILY POSITIONS
 
-const fullLetter = `
-Dear Jasmine,
+const positions = [
+    [50, 12],
+    [25, 22],
+    [75, 22],
+    [17, 42],
+    [83, 42],
+    [50, 43]
+];
 
-  
-I wanna say thank you for coming into my life. Even though we have only known each other for just a few months, I can already feel how real your love and care for me. As this year is slowly coming to an end, I just wanted to tell you how thankful I am that whenever I have problems, you are always willing to listen to me, no matter how big or small those troubles may be. Even on our busiest days, when both of us have so many things to do, you still find a little time just to talk to me, and I treasure that moment more than you will ever know.
- 
-I know we argue a lot sometimes, and I also know that there were times when I hurt you with my careless words. But what touches my heart the most is that even after all of that, you still chose to stay beside me. Not everyone would be patient enough to do that, and that is why you are so special to me.
+// CREATE VIOLET LILY
+
+function lilyArt(id) {
+    let petals = "";
+
+    for (let i = 0; i < 6; i++) {
+        petals += `
+        <g transform="rotate(${i * 60} 60 60)">
+            <path d="M60 65
+                     C30 45 40 18 60 3
+                     C80 20 86 45 60 65Z"
+                  fill="url(#violet${id})"
+                  stroke="#8754b5"
+                  stroke-width="1"/>
+
+            <path d="M60 60 Q50 35 60 12"
+                  fill="none"
+                  stroke="#efd7ff"
+                  stroke-width="2"/>
+        </g>`;
+    }
+
+    return `
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+            <radialGradient id="violet${id}">
+                <stop stop-color="#71329e"/>
+                <stop offset=".6" stop-color="#a56bd5"/>
+                <stop offset="1" stop-color="#dfb9fa"/>
+            </radialGradient>
+        </defs>
+
+        ${petals}
+
+        <g stroke="#f7d598" stroke-width="2">
+            <path d="M60 62 L42 42"/>
+            <path d="M60 62 L54 35"/>
+            <path d="M60 62 L73 38"/>
+            <path d="M60 62 L81 51"/>
+        </g>
+
+        <g fill="#bd783b">
+            <ellipse cx="42" cy="42" rx="3" ry="6"/>
+            <ellipse cx="54" cy="35" rx="3" ry="6"/>
+            <ellipse cx="73" cy="38" rx="3" ry="6"/>
+            <ellipse cx="81" cy="51" rx="3" ry="6"/>
+        </g>
+    </svg>`;
+}
+
+// SHOW SHORT MESSAGE
+
+function showMessage(title, text) {
+    messageTitle.textContent = title;
+    messageTitle.hidden = false;
+
+    messageText.textContent = text;
+    messageText.hidden = false;
+
+    fullLetterContent.hidden = true;
+
+    mainPage.hidden = true;
+    messagePage.hidden = false;
+
+    backBtn.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+}
+
+// SHOW FULL LETTER
+
+function showFullLetter() {
+    messageTitle.hidden = true;
+    messageText.hidden = true;
+
+    fullLetterContent.hidden = false;
+
+    mainPage.hidden = true;
+    messagePage.hidden = false;
+
+    window.scrollTo(0, 0);
+    backBtn.focus({ preventScroll: true });
+}
+
+// CLICK EACH FLOWER
+
+positions.forEach(([x, y], i) => {
+    const lily = document.createElement("button");
+
+    lily.className = "lily";
+    lily.style.left = x + "%";
+    lily.style.top = y + "%";
+
+    lily.innerHTML = lilyArt(i);
+
+    lily.setAttribute("aria-label", messages[i].title);
+
+    lily.addEventListener("click", () => {
+        lastSelected = lily;
+
+        showMessage(
+            messages[i].title,
+            messages[i].text
+        );
+    });
+
+    bouquet.appendChild(lily);
+});
+
+// OPEN LETTER
+
+function openLetter() {
+    if (opening) return;
+
+    opening = true;
+    lastSelected = envelope;
+
+    buttons.hidden = true;
+    question.hidden = true;
+    reply.hidden = true;
+
+    envelope.classList.add("open");
+
+    setTimeout(() => {
+        showFullLetter();
+
+        envelope.classList.remove("open");
+        opening = false;
+
+        buttons.hidden = false;
+        question.hidden = false;
+    }, 900);
+}
+
+// YES BUTTON
+
+yesBtn.addEventListener("click", openLetter);
+
+// CLICK ENVELOPE
+
+envelope.addEventListener("click", openLetter);
+
+envelope.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openLetter();
+    }
+});
+
+// NO BUTTON
+
+noBtn.addEventListener("click", () => {
+    buttons.hidden = true;
+    question.hidden = true;
+    reply.hidden = false;
+});
+
+// BACK BUTTON
+
+backBtn.addEventListener("click", () => {
+    messagePage.hidden = true;
+    mainPage.hidden = false;
+
+    if (lastSelected) {
+        lastSelected.focus({ preventScroll: true });
+    }
+
+    window.scrollTo(0, 0);
+});
+
+// FLOATING SPARKLES
+
+function createSparkle() {
+    const sparkle = document.createElement("div");
+
+    sparkle.className = "sparkle";
+    sparkle.textContent = "✦";
+    sparkle.setAttribute("aria-hidden", "true");
+
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.top = Math.random() * 100 + "vh";
+    sparkle.style.fontSize =
+        15 + Math.random() * 15 + "px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 4000);
+}
+
+if (!window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches) {
+    setInterval(createSparkle, 600);
+}
+</script>
+
+</body>
+</html>are so special to me.
  
 As we are about to close this year, my only wish is for you to be happy, safe, and loved always. I will never forget every single kind thing you have done for me, and I really hope I can learn to be better for you in the coming year.
  
