@@ -15,13 +15,19 @@ body {
     min-height: 100vh;
     font-family: Georgia, serif;
     color: #69468c;
-    background: linear-gradient(135deg,
-        #faf5ff, #e9d8ff, #d5baf5);
+    background: linear-gradient(
+        135deg,
+        #faf5ff,
+        #e9d8ff,
+        #d5baf5
+    );
 }
 
 [hidden] {
     display: none !important;
 }
+
+/* MAIN PAGE */
 
 .page {
     min-height: 100vh;
@@ -137,8 +143,11 @@ button {
     inset: 0;
     background: #c7a5eb;
     clip-path: polygon(
-        0 0, 50% 55%, 100% 0,
-        100% 100%, 0 100%
+        0 0,
+        50% 55%,
+        100% 0,
+        100% 100%,
+        0 100%
     );
     border-radius: 10px;
     z-index: 2;
@@ -150,7 +159,11 @@ button {
     width: 100%;
     height: 95px;
     background: #ac83d8;
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 100%
+    );
     transform-origin: top;
     transition: transform 0.8s;
     z-index: 3;
@@ -163,6 +176,7 @@ button {
     transform: translateX(-50%);
     font-size: 30px;
     z-index: 4;
+    transition: opacity 0.3s;
 }
 
 .envelope.open .flap {
@@ -198,7 +212,7 @@ button {
 
 .letter {
     width: min(100%, 650px);
-    padding: 35px 35px;
+    padding: 35px;
     background: #fffaff;
     border: 1px solid #d6bbed;
     border-radius: 24px;
@@ -231,6 +245,7 @@ button {
     font-size: 21px;
     font-weight: bold;
     margin-bottom: 25px;
+    text-align: left;
 }
 
 .letter .signature {
@@ -243,8 +258,8 @@ button {
 }
 
 #messageText {
+    text-align: center;
     white-space: pre-line;
-    text-align: left;
 }
 
 #backBtn {
@@ -486,23 +501,34 @@ button {
 
         <div id="fullLetterContent" hidden>
 
-            <p class="greeting">Dear Jasmine,</p>
+            <p class="greeting">
+                Dear Jasmine,
+            </p>
 
             <p>
                 I wanna say thank you for coming into my life.
                 Even though we have only known each other for
                 just a few months, I can already feel how real
                 your love and care for me.
+            </p>
+
+            <p>
                 As this year is slowly coming to an end,
                 I just wanted to tell you how thankful I am
                 that whenever I have problems, you are always
                 willing to listen to me, no matter how big
                 or small those troubles may be.
+            </p>
+
+            <p>
                 Even on our busiest days, when both of us
                 have so many things to do, you still find
                 a little time just to talk to me, and I
                 treasure that moment more than you will
                 ever know.
+            </p>
+
+            <p>
                 I know we argue a lot sometimes, and I also
                 know that there were times when I hurt you
                 with my careless words. But what touches my
@@ -510,6 +536,9 @@ button {
                 you still chose to stay beside me. Not everyone
                 would be patient enough to do that, and that
                 is why you are so special to me.
+            </p>
+
+            <p>
                 As we are about to close this year, my only
                 wish is for you to be happy, safe, and loved
                 always. I will never forget every single kind
@@ -547,6 +576,7 @@ const reply = document.getElementById("reply");
 
 const messageTitle = document.getElementById("messageTitle");
 const messageText = document.getElementById("messageText");
+
 const fullLetterContent =
     document.getElementById("fullLetterContent");
 
@@ -601,6 +631,7 @@ function lilyArt(id) {
     for (let i = 0; i < 6; i++) {
         petals += `
         <g transform="rotate(${i * 60} 60 60)">
+
             <path d="M60 65
                      C30 45 40 18 60 3
                      C80 20 86 45 60 65Z"
@@ -612,11 +643,13 @@ function lilyArt(id) {
                   fill="none"
                   stroke="#efd7ff"
                   stroke-width="2"/>
+
         </g>`;
     }
 
     return `
     <svg viewBox="0 0 120 120" aria-hidden="true">
+
         <defs>
             <radialGradient id="violet${id}">
                 <stop stop-color="#71329e"/>
@@ -640,6 +673,7 @@ function lilyArt(id) {
             <ellipse cx="73" cy="38" rx="3" ry="6"/>
             <ellipse cx="81" cy="51" rx="3" ry="6"/>
         </g>
+
     </svg>`;
 }
 
@@ -657,8 +691,11 @@ function showMessage(title, text) {
     mainPage.hidden = true;
     messagePage.hidden = false;
 
-    backBtn.focus({ preventScroll: true });
     window.scrollTo(0, 0);
+
+    backBtn.focus({
+        preventScroll: true
+    });
 }
 
 // SHOW FULL LETTER
@@ -673,7 +710,10 @@ function showFullLetter() {
     messagePage.hidden = false;
 
     window.scrollTo(0, 0);
-    backBtn.focus({ preventScroll: true });
+
+    backBtn.focus({
+        preventScroll: true
+    });
 }
 
 // CLICK EACH FLOWER
@@ -681,13 +721,18 @@ function showFullLetter() {
 positions.forEach(([x, y], i) => {
     const lily = document.createElement("button");
 
+    lily.type = "button";
     lily.className = "lily";
+
     lily.style.left = x + "%";
     lily.style.top = y + "%";
 
     lily.innerHTML = lilyArt(i);
 
-    lily.setAttribute("aria-label", messages[i].title);
+    lily.setAttribute(
+        "aria-label",
+        messages[i].title
+    );
 
     lily.addEventListener("click", () => {
         lastSelected = lily;
@@ -716,13 +761,16 @@ function openLetter() {
     envelope.classList.add("open");
 
     setTimeout(() => {
+
         showFullLetter();
 
         envelope.classList.remove("open");
+
         opening = false;
 
         buttons.hidden = false;
         question.hidden = false;
+
     }, 900);
 }
 
@@ -735,7 +783,10 @@ yesBtn.addEventListener("click", openLetter);
 envelope.addEventListener("click", openLetter);
 
 envelope.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
+    if (
+        event.key === "Enter" ||
+        event.key === " "
+    ) {
         event.preventDefault();
         openLetter();
     }
@@ -756,7 +807,9 @@ backBtn.addEventListener("click", () => {
     mainPage.hidden = false;
 
     if (lastSelected) {
-        lastSelected.focus({ preventScroll: true });
+        lastSelected.focus({
+            preventScroll: true
+        });
     }
 
     window.scrollTo(0, 0);
@@ -769,216 +822,28 @@ function createSparkle() {
 
     sparkle.className = "sparkle";
     sparkle.textContent = "✦";
+
     sparkle.setAttribute("aria-hidden", "true");
 
-    sparkle.style.left = Math.random() * 100 + "vw";
-    sparkle.style.top = Math.random() * 100 + "vh";
+    sparkle.style.left =
+        Math.random() * 100 + "vw";
+
+    sparkle.style.top =
+        Math.random() * 100 + "vh";
+
     sparkle.style.fontSize =
         15 + Math.random() * 15 + "px";
 
     document.body.appendChild(sparkle);
 
-    setTimeout(() => sparkle.remove(), 4000);
+    setTimeout(() => {
+        sparkle.remove();
+    }, 4000);
 }
 
 if (!window.matchMedia(
     "(prefers-reduced-motion: reduce)"
 ).matches) {
-    setInterval(createSparkle, 600);
-}
-</script>
-
-</body>
-</html>are so special to me.
- 
-As we are about to close this year, my only wish is for you to be happy, safe, and loved always. I will never forget every single kind thing you have done for me, and I really hope I can learn to be better for you in the coming year.
- 
-I LOVE YOU 🤍
-`;
-
-// LILY POSITIONS
-
-const positions = [
-    [50, 12],
-    [25, 22],
-    [75, 22],
-    [17, 42],
-    [83, 42],
-    [50, 43]
-];
-
-// CREATE VIOLET LILY
-
-function lilyArt(id) {
-    let petals = "";
-
-    for (let i = 0; i < 6; i++) {
-        petals += `
-        <g transform="rotate(${i * 60} 60 60)">
-            <path d="M60 65
-                     C30 45 40 18 60 3
-                     C80 20 86 45 60 65Z"
-                  fill="url(#violet${id})"
-                  stroke="#8754b5"
-                  stroke-width="1"/>
-
-            <path d="M60 60 Q50 35 60 12"
-                  fill="none"
-                  stroke="#efd7ff"
-                  stroke-width="2"/>
-        </g>`;
-    }
-
-    return `
-    <svg viewBox="0 0 120 120" aria-hidden="true">
-        <defs>
-            <radialGradient id="violet${id}">
-                <stop stop-color="#71329e"/>
-                <stop offset=".6" stop-color="#a56bd5"/>
-                <stop offset="1" stop-color="#dfb9fa"/>
-            </radialGradient>
-        </defs>
-
-        ${petals}
-
-        <g stroke="#f7d598" stroke-width="2">
-            <path d="M60 62 L42 42"/>
-            <path d="M60 62 L54 35"/>
-            <path d="M60 62 L73 38"/>
-            <path d="M60 62 L81 51"/>
-        </g>
-
-        <g fill="#bd783b">
-            <ellipse cx="42" cy="42" rx="3" ry="6"/>
-            <ellipse cx="54" cy="35" rx="3" ry="6"/>
-            <ellipse cx="73" cy="38" rx="3" ry="6"/>
-            <ellipse cx="81" cy="51" rx="3" ry="6"/>
-        </g>
-    </svg>`;
-}
-
-// SHOW MESSAGE
-
-function showMessage(title, text) {
-    document.getElementById("messageTitle").textContent = title;
-
-    document.getElementById("messageText").textContent = text;
-
-    document.getElementById("messageText").style.whiteSpace =
-        "pre-line";
-
-    mainPage.hidden = true;
-    messagePage.hidden = false;
-
-    backBtn.focus();
-    window.scrollTo(0, 0);
-}
-
-// CLICK EACH FLOWER
-
-positions.forEach(([x, y], i) => {
-    const lily = document.createElement("button");
-
-    lily.className = "lily";
-    lily.style.left = x + "%";
-    lily.style.top = y + "%";
-
-    lily.innerHTML = lilyArt(i);
-
-    lily.setAttribute("aria-label", messages[i].title);
-
-    lily.addEventListener("click", () => {
-        lastSelected = lily;
-
-        showMessage(
-            messages[i].title,
-            messages[i].text
-        );
-    });
-
-    bouquet.appendChild(lily);
-});
-
-// CLICK ENVELOPE
-
-function openLetter() {
-    if (opening) return;
-
-    opening = true;
-    lastSelected = envelope;
-
-    buttons.hidden = true;
-    question.hidden = true;
-    reply.hidden = true;
-
-    envelope.classList.add("open");
-
-    setTimeout(() => {
-        showMessage("", fullLetter);
-
-        envelope.classList.remove("open");
-        opening = false;
-
-        buttons.hidden = false;
-        question.hidden = false;
-    }, 900);
-}
-
-yesBtn.addEventListener("click", openLetter);
-
-envelope.addEventListener("click", () => {
-    question.textContent = "Want to read this?";
-    question.hidden = false;
-    buttons.hidden = false;
-    reply.hidden = true;
-});
-
-envelope.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        envelope.click();
-    }
-});
-
-// NO BUTTON
-
-noBtn.addEventListener("click", () => {
-    buttons.hidden = true;
-    question.hidden = true;
-    reply.hidden = false;
-});
-
-// BACK TO MAIN PAGE
-
-backBtn.addEventListener("click", () => {
-    messagePage.hidden = true;
-    mainPage.hidden = false;
-
-    if (lastSelected) {
-        lastSelected.focus();
-    }
-
-    window.scrollTo(0, 0);
-});
-
-// FLOATING SPARKLES
-
-function createSparkle() {
-    const sparkle = document.createElement("div");
-
-    sparkle.className = "sparkle";
-    sparkle.textContent = "✦";
-
-    sparkle.style.left = Math.random() * 100 + "vw";
-    sparkle.style.top = Math.random() * 100 + "vh";
-    sparkle.style.fontSize = 15 + Math.random() * 15 + "px";
-
-    document.body.appendChild(sparkle);
-
-    setTimeout(() => sparkle.remove(), 4000);
-}
-
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     setInterval(createSparkle, 600);
 }
 </script>
